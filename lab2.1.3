@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    float a, b, c;
+    float discriminant, root1, root2, realPart, imagPart;
+
+    // Prompt the user for coefficients exactly as required
+    printf("Enter coefficients a, b and c: ");
+    if (scanf("%f %f %f", &a, &b, &c) != 3) {
+        return 0;
+    }
+
+    // Calculate the discriminant (D = b^2 - 4ac)
+    discriminant = (b * b) - (4.0f * a * c);
+
+    // Condition for real and different roots (D > 0)
+    if (discriminant > 0.0f) {
+        root1 = (-b + sqrtf(discriminant)) / (2.0f * a);
+        root2 = (-b - sqrtf(discriminant)) / (2.0f * a);
+        printf("root1 = %.2f and root2 = %.2f\n", root1, root2);
+    }
+    // Condition for real and equal roots (D == 0)
+    else if (discriminant == 0.0f) {
+        root1 = -b / (2.0f * a);
+        // Prevent -0.00 output
+        if (root1 == -0.0f) {
+            root1 = 0.0f;
+        }
+        printf("root1 = root2 = %.2f\n", root1);
+    }
+    // Condition for complex/imaginary roots (D < 0)
+    else {
+        realPart = -b / (2.0f * a);
+        // Prevent -0.00 output for real part
+        if (realPart == -0.0f) {
+            realPart = 0.0f;
+        }
+        imagPart = sqrtf(-discriminant) / (2.0f * a);
+        printf("root1 = %.2f+%.2fi and root2 = %.2f-%.2fi\n", realPart, imagPart, realPart, imagPart);
+    }
+
+    return 0;
+}
+
