@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main() {
+    int i, arr[100], N, sum_positive = 0, sum_negative = 0;
+    
+    // Read the total number of elements
+    if (scanf("%d", &N) != 1) {
+        return 0;
+    }
+    
+    // Read elements into the array
+    for (i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    // Calculate separate sums for positive and negative numbers
+    for (i = 0; i < N; i++) {
+        if (arr[i] >= 0) {
+            sum_positive += arr[i];
+        } else {
+            sum_negative += arr[i];
+        }
+    }
+    
+    // Print the final sums
+    printf("%d\n", sum_positive);
+    printf("%d\n", sum_negative);
+    
+    return 0;
+}
+
